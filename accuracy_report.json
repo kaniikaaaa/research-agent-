@@ -1,0 +1,295 @@
+{
+  "mode": "web_vs_knowledge",
+  "sample_size": 22,
+  "web_count": 67,
+  "knowledge_count": 33,
+  "knowledge_accuracy": 0.533,
+  "web_accuracy": 0.804,
+  "lift": 0.271,
+  "knowledge_hits": 8,
+  "knowledge_total": 15,
+  "knowledge_apps": 5,
+  "web_hits": 41,
+  "web_total": 51,
+  "web_apps": 17,
+  "per_app": [
+    {
+      "id": 1,
+      "app": "Salesforce",
+      "misses": [],
+      "correct": 3,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 2,
+      "app": "HubSpot",
+      "misses": [],
+      "correct": 3,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 11,
+      "app": "Zendesk",
+      "misses": [
+        {
+          "field": "access",
+          "predicted": "gated-partner",
+          "truth": "self-serve"
+        },
+        {
+          "field": "buildability",
+          "predicted": "hard",
+          "truth": "easy"
+        }
+      ],
+      "correct": 1,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 12,
+      "app": "Intercom",
+      "misses": [
+        {
+          "field": "access",
+          "predicted": "gated-partner",
+          "truth": "self-serve"
+        },
+        {
+          "field": "buildability",
+          "predicted": "hard",
+          "truth": "easy"
+        }
+      ],
+      "correct": 1,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 21,
+      "app": "Slack",
+      "misses": [
+        {
+          "field": "access",
+          "predicted": "gated-partner",
+          "truth": "self-serve"
+        },
+        {
+          "field": "buildability",
+          "predicted": "hard",
+          "truth": "easy"
+        }
+      ],
+      "correct": 1,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 22,
+      "app": "Twilio",
+      "misses": [
+        {
+          "field": "access",
+          "predicted": "trial",
+          "truth": "self-serve"
+        }
+      ],
+      "correct": 2,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 26,
+      "app": "Discord",
+      "misses": [
+        {
+          "field": "auth",
+          "predicted": [
+            "Basic auth"
+          ],
+          "truth": [
+            "OAuth2",
+            "API key"
+          ]
+        }
+      ],
+      "correct": 2,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 27,
+      "app": "Telegram",
+      "misses": [],
+      "correct": 3,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 28,
+      "app": "WhatsApp Business",
+      "misses": [],
+      "correct": 3,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 31,
+      "app": "Google Ads",
+      "misses": [],
+      "correct": 3,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 33,
+      "app": "LinkedIn Ads",
+      "misses": [],
+      "correct": 3,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 35,
+      "app": "Mailchimp",
+      "misses": [],
+      "correct": 3,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 40,
+      "app": "SendGrid",
+      "misses": [],
+      "correct": 3,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 41,
+      "app": "Shopify",
+      "misses": [],
+      "correct": 3,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 49,
+      "app": "Amazon Selling Partner",
+      "misses": [],
+      "correct": 3,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 53,
+      "app": "Ahrefs",
+      "misses": [
+        {
+          "field": "access",
+          "predicted": "trial",
+          "truth": "gated-paid"
+        },
+        {
+          "field": "buildability",
+          "predicted": "hard",
+          "truth": "moderate"
+        }
+      ],
+      "correct": 1,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 61,
+      "app": "GitHub",
+      "misses": [],
+      "correct": 3,
+      "of": 3,
+      "web": true
+    },
+    {
+      "id": 71,
+      "app": "Notion",
+      "misses": [
+        {
+          "field": "access",
+          "predicted": "gated-partner",
+          "truth": "self-serve"
+        },
+        {
+          "field": "buildability",
+          "predicted": "hard",
+          "truth": "easy"
+        }
+      ],
+      "correct": 1,
+      "of": 3,
+      "web": false
+    },
+    {
+      "id": 81,
+      "app": "Stripe",
+      "misses": [
+        {
+          "field": "access",
+          "predicted": "gated-partner",
+          "truth": "self-serve"
+        },
+        {
+          "field": "buildability",
+          "predicted": "hard",
+          "truth": "easy"
+        }
+      ],
+      "correct": 1,
+      "of": 3,
+      "web": false
+    },
+    {
+      "id": 82,
+      "app": "Plaid",
+      "misses": [
+        {
+          "field": "access",
+          "predicted": "gated-partner",
+          "truth": "self-serve"
+        },
+        {
+          "field": "buildability",
+          "predicted": "hard",
+          "truth": "easy"
+        }
+      ],
+      "correct": 1,
+      "of": 3,
+      "web": false
+    },
+    {
+      "id": 90,
+      "app": "PitchBook",
+      "misses": [],
+      "correct": 3,
+      "of": 3,
+      "web": false
+    },
+    {
+      "id": 91,
+      "app": "NotebookLM",
+      "misses": [
+        {
+          "field": "auth",
+          "predicted": [],
+          "truth": [
+            "None / no public API"
+          ]
+        }
+      ],
+      "correct": 2,
+      "of": 3,
+      "web": false
+    }
+  ]
+}

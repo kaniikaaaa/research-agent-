@@ -1,0 +1,265 @@
+{
+  "total_apps": 67,
+  "headlines": [
+    "OAuth2 is the dominant auth pattern — 82.1% of apps use it.",
+    "68.7% of apps are self-serve/trial (buildable now); 31.3% are gated behind paid plans, partnership, or have no public API.",
+    "The most common blocker is “App review / approval required” (10 apps).",
+    "Marketing, Ads, Email and Social is the most gated category (60.0% gated).",
+    "44 apps are easy wins (self-serve + buildable); 21 need outreach or are blocked."
+  ],
+  "auth_mix": [
+    {
+      "auth": "OAuth2",
+      "count": 55,
+      "pct": 82.1
+    },
+    {
+      "auth": "API key",
+      "count": 35,
+      "pct": 52.2
+    },
+    {
+      "auth": "Basic auth",
+      "count": 12,
+      "pct": 17.9
+    },
+    {
+      "auth": "Personal access token",
+      "count": 5,
+      "pct": 7.5
+    },
+    {
+      "auth": "None / no public API",
+      "count": 3,
+      "pct": 4.5
+    },
+    {
+      "auth": "JWT / signed request",
+      "count": 2,
+      "pct": 3.0
+    },
+    {
+      "auth": "Session / cookie",
+      "count": 1,
+      "pct": 1.5
+    }
+  ],
+  "access_dist": [
+    {
+      "access": "self-serve",
+      "count": 41,
+      "pct": 61.2
+    },
+    {
+      "access": "gated-partner",
+      "count": 15,
+      "pct": 22.4
+    },
+    {
+      "access": "trial",
+      "count": 5,
+      "pct": 7.5
+    },
+    {
+      "access": "gated-paid",
+      "count": 5,
+      "pct": 7.5
+    },
+    {
+      "access": "none",
+      "count": 1,
+      "pct": 1.5
+    }
+  ],
+  "self_serve_n": 46,
+  "gated_n": 21,
+  "category_access": [
+    {
+      "category": "Marketing, Ads, Email and Social",
+      "self_serve": 4,
+      "gated": 6,
+      "total": 10,
+      "gated_pct": 60.0
+    },
+    {
+      "category": "Support and Helpdesk",
+      "self_serve": 5,
+      "gated": 5,
+      "total": 10,
+      "gated_pct": 50.0
+    },
+    {
+      "category": "Ecommerce",
+      "self_serve": 6,
+      "gated": 3,
+      "total": 9,
+      "gated_pct": 33.3
+    },
+    {
+      "category": "Communications and Messaging",
+      "self_serve": 7,
+      "gated": 3,
+      "total": 10,
+      "gated_pct": 30.0
+    },
+    {
+      "category": "Data, SEO and Scraping",
+      "self_serve": 7,
+      "gated": 3,
+      "total": 10,
+      "gated_pct": 30.0
+    },
+    {
+      "category": "CRM and Sales",
+      "self_serve": 9,
+      "gated": 1,
+      "total": 10,
+      "gated_pct": 10.0
+    },
+    {
+      "category": "Developer, Infra and Data platforms",
+      "self_serve": 8,
+      "gated": 0,
+      "total": 8,
+      "gated_pct": 0.0
+    }
+  ],
+  "blocker_freq": [
+    {
+      "blocker": "App review / approval required",
+      "count": 10
+    },
+    {
+      "blocker": "Paid plan required",
+      "count": 1
+    }
+  ],
+  "buildability_dist": [
+    {
+      "buildability": "easy",
+      "count": 41,
+      "pct": 61.2
+    },
+    {
+      "buildability": "hard",
+      "count": 22,
+      "pct": 32.8
+    },
+    {
+      "buildability": "moderate",
+      "count": 3,
+      "pct": 4.5
+    },
+    {
+      "buildability": "blocked",
+      "count": 1,
+      "pct": 1.5
+    }
+  ],
+  "mcp_dist": [
+    {
+      "existing_mcp": "none",
+      "count": 33,
+      "pct": 49.3
+    },
+    {
+      "existing_mcp": "official",
+      "count": 31,
+      "pct": 46.3
+    },
+    {
+      "existing_mcp": "community",
+      "count": 2,
+      "pct": 3.0
+    },
+    {
+      "existing_mcp": "unknown",
+      "count": 1,
+      "pct": 1.5
+    }
+  ],
+  "quadrant_counts": {
+    "easy_wins": 44,
+    "quick_but_gated": 0,
+    "hard_self_serve": 2,
+    "outreach": 21
+  },
+  "quadrant": {
+    "easy_wins": [
+      "Salesforce",
+      "HubSpot",
+      "Pipedrive",
+      "Attio",
+      "Twenty",
+      "Podio",
+      "Zoho CRM",
+      "Close",
+      "Copper",
+      "Freshdesk",
+      "Front",
+      "LiveAgent",
+      "Plain",
+      "Gorgias",
+      "Twilio",
+      "Zoho Cliq",
+      "Lark (Larksuite)",
+      "Pumble",
+      "Discord",
+      "Telegram",
+      "Vonage",
+      "Mailchimp",
+      "Klaviyo",
+      "systeme.io",
+      "SendGrid",
+      "Shopify",
+      "WooCommerce",
+      "BigCommerce",
+      "Magento (Adobe Commerce)",
+      "Ecwid",
+      "Gumroad",
+      "DataForSEO",
+      "MrScraper",
+      "Apify",
+      "Firecrawl",
+      "Bright Data",
+      "GitHub",
+      "Vercel",
+      "Netlify",
+      "Cloudflare",
+      "Supabase",
+      "Neo4j",
+      "MongoDB Atlas",
+      "Datadog"
+    ],
+    "quick_but_gated": [],
+    "hard_self_serve": [
+      "SE Ranking",
+      "Ahrefs"
+    ],
+    "outreach": [
+      "DealCloud",
+      "Zendesk",
+      "Intercom",
+      "Pylon",
+      "Help Scout",
+      "Gladly",
+      "Slack",
+      "WhatsApp Business",
+      "Aircall",
+      "Google Ads",
+      "Meta Ads",
+      "LinkedIn Ads",
+      "GoHighLevel",
+      "Pinterest",
+      "Threads (Meta)",
+      "Salesforce Commerce Cloud",
+      "Squarespace",
+      "Amazon Selling Partner",
+      "Sherlock",
+      "Waterfall.io",
+      "Clay"
+    ]
+  },
+  "all_apps": 100,
+  "excluded_knowledge_only": 33
+}

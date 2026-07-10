@@ -1,0 +1,10 @@
+# Core research agent
+openai>=1.54.0
+python-dotenv>=1.0.1
+
+# Optional verification layer (browser-use). Install with: pip install browser-use playwright
+# then: playwright install chromium
+# browser-use>=0.1.40
+
+# Optional Composio dogfood layer. Install with: pip install composio-openai
+# composio-openai>=0.5.0

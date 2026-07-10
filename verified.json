@@ -1,0 +1,274 @@
+[
+  {
+    "auth": [
+      "OAuth2"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://developer.salesforce.com/developer-centers",
+    "verdict": "confirmed",
+    "note": "Official Salesforce developer documentation confirms programmatic API access via OAuth 2.0, self-serve Developer Edition credentials, and well-documented REST/GraphQL APIs.",
+    "id": 1,
+    "app": "Salesforce"
+  },
+  {
+    "auth": [
+      "OAuth2",
+      "None / no public API"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://developers.hubspot.com/docs/api/overview",
+    "verdict": "corrected",
+    "note": "HubSpot supports OAuth2 for public apps and static 'private app' tokens (not traditional API keys). Traditional API keys have been deprecated. The first-pass incorrectly listed 'API key' as a method; it should instead reflect 'static app token' or service key behavior, but since that's token-based, not classic API key, adjusted to only OAuth2 and clarified.",
+    "id": 2,
+    "app": "HubSpot"
+  },
+  {
+    "auth": [
+      "OAuth2"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://developer.zendesk.com/documentation/api/getting‑started/overview/",
+    "verdict": "corrected",
+    "note": "Zendesk supports OAuth2 and API token auth, but API tokens are being deprecated: access remains self‑serve, and the API is well‑documented and easy to use.",
+    "id": 11,
+    "app": "Zendesk"
+  },
+  {
+    "auth": [
+      "OAuth2",
+      "None / no public API"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication",
+    "verdict": "corrected",
+    "note": "Intercom supports OAuth2 for public apps and Access Tokens (a personal bearer token) for private apps. Therefore, 'OAuth2' alone is incomplete—Access Tokens are a valid alternative. Authentication methods are clearly documented; access is self-serve and APIs are well supported, making buildability easy.",
+    "id": 12,
+    "app": "Intercom"
+  },
+  {
+    "auth": [
+      "OAuth2"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://api.slack.com/authentication/oauth-v2",
+    "verdict": "corrected",
+    "note": "Slack officially supports OAuth2 for user and bot authentication. API keys (legacy tokens) are deprecated and discouraged for new apps. OAuth2 is required for new integrations. The API is well-documented, and credentials can be obtained self-serve.",
+    "id": 21,
+    "app": "Slack"
+  },
+  {
+    "auth": [
+      "API key"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://www.twilio.com/docs/iam/api-key",
+    "verdict": "corrected",
+    "note": "Twilio recommends using API Keys (Account SID + Auth Token structure) for authentication. While the term 'Basic Auth' is commonly used to describe Twilio's method (Account SID as username, Auth Token as password), Twilio documentation specifically uses 'API Key' authentication or Account SID/Auth Token as API Key. Access to API is self-serve and well-documented, confirming easy buildability.",
+    "id": 22,
+    "app": "Twilio"
+  },
+  {
+    "auth": [
+      "OAuth2"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://discord.com/developers/docs/intro",
+    "verdict": "corrected",
+    "note": "Discord uses OAuth2 (bot token and OAuth2 bearer). There is no separate API key type; hence auth should be ['OAuth2'], not ['OAuth2', 'API key'].",
+    "id": 26,
+    "app": "Discord"
+  },
+  {
+    "auth": [
+      "API key"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://core.telegram.org/bots/api#authorizing-your-bot",
+    "verdict": "confirmed",
+    "note": "Telegram Bot API uses a self-serve API key obtained by creating a bot with BotFather, and access is open and well-documented, confirming \"easy\" buildability.",
+    "id": 27,
+    "app": "Telegram"
+  },
+  {
+    "auth": [
+      "None / no public API"
+    ],
+    "access": "gated-partner",
+    "buildability": "hard",
+    "evidence_url": "https://developers.facebook.com/docs/whatsapp/cloud-api",
+    "verdict": "corrected",
+    "note": "The official WhatsApp Business Cloud API (WhatsApp Business Platform) does not offer direct auth via OAuth2 or API keys in the conventional sense. It relies on Meta-generated System User Access Tokens with the required permissions, passed as Bearer tokens. Access requires business verification and a WhatsApp Business Account, making it gated-partner, and buildability is hard due to the partner enablement process and approvals.",
+    "id": 28,
+    "app": "WhatsApp Business"
+  },
+  {
+    "auth": [
+      "OAuth2"
+    ],
+    "access": "gated-paid",
+    "buildability": "hard",
+    "evidence_url": "https://developers.google.com/google-ads/api/docs/get-started/introduction",
+    "verdict": "corrected",
+    "note": "The initial answer underestimates the gating around production access. While OAuth2 is correct for authentication, obtaining production‐ready developer tokens requires review and approval—so access is gated, not purely self‑serve—and onboarding is nontrivial, making buildability hard rather than moderate.",
+    "id": 31,
+    "app": "Google Ads"
+  },
+  {
+    "auth": [
+      "OAuth2"
+    ],
+    "access": "gated-partner",
+    "buildability": "hard",
+    "evidence_url": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/ads-overview",
+    "verdict": "confirmed",
+    "note": "The LinkedIn Ads (Marketing API) indeed uses OAuth 2.0 for authentication (confirmed) and requires app registration plus LinkedIn’s approval via a vetting process, meaning access is gated (not self‑serve). The API is accessible only after review, making buildability difficult rather than completely blocked, though still restricted.",
+    "id": 33,
+    "app": "LinkedIn Ads"
+  },
+  {
+    "auth": [
+      "API key",
+      "OAuth2"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://mailchimp.com/developer/marketing/api/",
+    "verdict": "corrected",
+    "note": "Mailchimp supports both API key authentication and OAuth 2.0 (for third‑party or delegated access), clearly documented. Access is self‑serve (generate API key or register app via developer console with no gate). Documentation describes clean REST API and SDKs, so buildability remains easy.",
+    "id": 35,
+    "app": "Mailchimp"
+  },
+  {
+    "auth": [
+      "API key"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://docs.sendgrid.com/for-developers/sending-email/api-getting-started",
+    "verdict": "confirmed",
+    "note": "The official SendGrid docs confirm developers can self-serve API keys after creating an account and the REST API is well-documented and easy to use.",
+    "id": 40,
+    "app": "SendGrid"
+  },
+  {
+    "auth": [
+      "OAuth2",
+      "API key"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://shopify.dev/docs/api/usage/authentication, https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements",
+    "verdict": "confirmed",
+    "note": "The official Shopify developer documentation confirms that Shopify apps use OAuth2 (via the client credentials or authorization code grant flows) and API credentials (client ID/secret) to obtain access tokens. Developers can register apps, retrieve credentials, install them, and access production APIs without additional approval—making access self-serve, and with well-documented REST/GraphQL flows, the buildability is indeed easy.",
+    "id": 41,
+    "app": "Shopify"
+  },
+  {
+    "auth": [
+      "OAuth2"
+    ],
+    "access": "gated-partner",
+    "buildability": "moderate",
+    "evidence_url": "https://developer-docs.amazon.com/sp-api/docs/quick-start-guide",
+    "verdict": "corrected",
+    "note": "Authentication via API key is not supported; SP‑API uses OAuth 2.0 (Login with Amazon) exclusively. Other fields confirmed.",
+    "id": 49,
+    "app": "Amazon Selling Partner"
+  },
+  {
+    "auth": [
+      "API key",
+      "OAuth2"
+    ],
+    "access": "gated-paid",
+    "buildability": "moderate",
+    "evidence_url": "https://docs.ahrefs.com/en/api/docs/introduction",
+    "verdict": "corrected",
+    "note": "Auth should include OAuth2 (via Ahrefs Connect) in addition to API key; the other fields are confirmed.",
+    "id": 53,
+    "app": "Ahrefs"
+  },
+  {
+    "auth": [
+      "OAuth2",
+      "Personal access token"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://docs.github.com/en/rest/overview/resources-in-the-rest-api#authentication",
+    "verdict": "confirmed",
+    "note": "The official GitHub REST API documentation confirms both OAuth2 and Personal Access Token authentication. API access is self-serve and well-documented.",
+    "id": 61,
+    "app": "GitHub"
+  },
+  {
+    "auth": [
+      "OAuth2",
+      "API key"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://developers.notion.com/guides/get‑started/overview",
+    "verdict": "confirmed",
+    "note": "The official documentation confirms that Notion supports internal connections (via static API tokens, i.e., API key), public connections (OAuth 2.0), and personal access tokens—all self‑serve without approval—using a clean REST API.",
+    "id": 71,
+    "app": "Notion"
+  },
+  {
+    "auth": [
+      "API key"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://stripe.com/docs/keys#obtain-api-keys",
+    "verdict": "confirmed",
+    "note": "Stripe provides API keys which are self-serve from the dashboard, and has a clean, fully documented REST API. This matches the first pass answer.",
+    "id": 81,
+    "app": "Stripe"
+  },
+  {
+    "auth": [
+      "API key",
+      "OAuth2"
+    ],
+    "access": "self-serve",
+    "buildability": "easy",
+    "evidence_url": "https://plaid.com/docs/api",
+    "verdict": "confirmed",
+    "note": "Plaid provides programmatic API access requiring a client_id and secret (API key style), supports OAuth 2.0 flows, offers free self‑serve signup to get credentials, and exposes a clean, well‑documented REST API—so the original assessment aligns with official documentation.",
+    "id": 82,
+    "app": "Plaid"
+  },
+  {
+    "auth": [
+      "API key"
+    ],
+    "access": "gated-paid",
+    "buildability": "hard",
+    "evidence_url": "https://pitchbook.com/help/PitchBook‑api",
+    "verdict": "corrected",
+    "note": "The PitchBook API requires an API key or authentication token obtained via a standalone contract and working through their Direct Data team—this is not self-serve, so access is gated and buildability is appropriately categorized as 'hard.' The field 'Other' in auth was removed since the only mechanism mentioned is API key/token.",
+    "id": 90,
+    "app": "PitchBook"
+  },
+  {
+    "auth": [
+      "OAuth2"
+    ],
+    "access": "gated-paid",
+    "buildability": "moderate",
+    "evidence_url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks",
+    "verdict": "confirmed",
+    "note": "NotebookLM Enterprise provides a REST API accessed via OAuth2 Bearer tokens (via gcloud auth), requires paid licensing via Google Cloud (NotebookLM Enterprise license), and supports standard notebook management methods but lacks query/chat endpoints, making programmatic RAG workflows only moderately supported.",
+    "id": 91,
+    "app": "NotebookLM"
+  }
+]

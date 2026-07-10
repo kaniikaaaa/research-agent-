@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Agent run artifacts (regenerable — kept out of git except the final snapshots we commit)
+cache/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

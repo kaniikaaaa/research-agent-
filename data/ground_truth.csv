@@ -1,0 +1,23 @@
+id,app,auth,access,buildability,notes
+1,Salesforce,OAuth2,self-serve,easy,Free Developer Edition org; OAuth2 + REST/SOAP/Bulk APIs.
+2,HubSpot,OAuth2|Personal access token,self-serve,easy,Free dev account; OAuth2 for apps + private-app access tokens.
+11,Zendesk,OAuth2|API key|Basic auth,self-serve,easy,Free trial; API token / OAuth2 / Basic over REST.
+12,Intercom,OAuth2|Personal access token,self-serve,easy,Self-serve access token; OAuth2 for listed apps.
+21,Slack,OAuth2,self-serve,easy,Create an app free; OAuth2 scopes; broad Web API.
+22,Twilio,API key|Basic auth,self-serve,easy,Account SID + Auth Token / API keys; Basic auth over REST.
+26,Discord,OAuth2|API key,self-serve,easy,Bot token + OAuth2; broad REST + gateway.
+27,Telegram,API key,self-serve,easy,Bot token from BotFather; free Bot API.
+28,WhatsApp Business,OAuth2,gated-partner,hard,Meta app review + business verification required.
+31,Google Ads,OAuth2,gated-partner,hard,Developer token must be approved by Google before production.
+33,LinkedIn Ads,OAuth2,gated-partner,hard,Marketing Developer Platform access requires approval.
+35,Mailchimp,OAuth2|API key,self-serve,easy,Free account; API key or OAuth2; broad Marketing API.
+40,SendGrid,API key,self-serve,easy,Free tier; API key auth; REST mail/marketing API.
+41,Shopify,OAuth2|API key,self-serve,easy,Free partner/dev store; OAuth2 apps + admin API token; REST+GraphQL.
+49,Amazon Selling Partner,OAuth2,gated-partner,hard,SP-API registration + LWA + role approval; heavy onboarding.
+53,Ahrefs,API key,gated-paid,moderate,API requires a paid subscription / API units add-on.
+61,GitHub,OAuth2|Personal access token,self-serve,easy,PAT or OAuth2/GitHub App; very broad REST + GraphQL.
+71,Notion,OAuth2|Personal access token,self-serve,easy,Internal integration token or OAuth2; REST API.
+81,Stripe,API key,self-serve,easy,Instant test API keys; very broad REST API.
+82,Plaid,API key,self-serve,easy,Free sandbox; client_id + secret; REST API.
+90,PitchBook,API key,gated-partner,hard,Gated enterprise API (contact-sales); no self-serve access.
+91,NotebookLM,None / no public API,none,blocked,NotebookLM has no public API; Gemini Enterprise is a separate product.

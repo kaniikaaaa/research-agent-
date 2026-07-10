@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Composio Toolkit Research — 100 apps, one agent</title>
+<style>
+  :root {
+    --plane:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,0.10); --good:#006300;
+    /* categorical slots */
+    --s1:#2a78d6; --s2:#1baf7a; --s3:#eda100; --s4:#008300; --s5:#4a3aa7;
+    --s6:#e34948; --s7:#e87ba4; --s8:#eb6834;
+    /* access ramp (open -> closed) */
+    --a-self:#1baf7a; --a-trial:#2a78d6; --a-paid:#eda100; --a-partner:#eb6834; --a-none:#e34948;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --plane:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink2:#c3c2b7; --muted:#898781;
+      --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,0.10); --good:#0ca30c;
+      --s1:#3987e5; --s2:#199e70; --s3:#c98500; --s4:#008300; --s5:#9085e9;
+      --s6:#e66767; --s7:#d55181; --s8:#d95926;
+      --a-self:#199e70; --a-trial:#3987e5; --a-paid:#c98500; --a-partner:#d95926; --a-none:#e66767;
+    }
+  }
+  :root[data-theme="dark"] {
+    --plane:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,0.10); --good:#0ca30c;
+    --s1:#3987e5; --s2:#199e70; --s3:#c98500; --s4:#008300; --s5:#9085e9;
+    --s6:#e66767; --s7:#d55181; --s8:#d95926;
+    --a-self:#199e70; --a-trial:#3987e5; --a-paid:#c98500; --a-partner:#d95926; --a-none:#e66767;
+  }
+  :root[data-theme="light"] {
+    --plane:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,0.10); --good:#006300;
+    --s1:#2a78d6; --s2:#1baf7a; --s3:#eda100; --s4:#008300; --s5:#4a3aa7;
+    --s6:#e34948; --s7:#e87ba4; --s8:#eb6834;
+    --a-self:#1baf7a; --a-trial:#2a78d6; --a-paid:#eda100; --a-partner:#eb6834; --a-none:#e34948;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; background:var(--plane); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  a { color:var(--s1); }
+  h1,h2,h3 { line-height:1.2; margin:0; }
+  .muted { color:var(--muted); }
+  .sec { padding:44px 0; border-top:1px solid var(--border); }
+  .sec:first-of-type { border-top:none; }
+  .eyebrow { font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:10px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; }
+  .grid { display:grid; gap:16px; }
+  .tabnum { font-variant-numeric:tabular-nums; }
+
+  /* header */
+  header.hero { padding:52px 0 8px; }
+  .badge { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600;
+    border-radius:999px; padding:5px 12px; border:1px solid var(--border); }
+  .badge .dot { width:8px; height:8px; border-radius:50%; }
+  .badge.seed { background:color-mix(in srgb, var(--a-paid) 15%, var(--surface)); }
+  .badge.seed .dot { background:var(--a-paid); }
+  .badge.live { background:color-mix(in srgb, var(--a-self) 15%, var(--surface)); }
+  .badge.live .dot { background:var(--a-self); }
+  h1 { font-size:clamp(28px,4.4vw,44px); font-weight:750; letter-spacing:-0.02em; margin:16px 0 12px; }
+  .lede { font-size:clamp(16px,2vw,19px); color:var(--ink2); max-width:70ch; }
+  .toolbar { position:fixed; top:14px; right:14px; z-index:50; display:flex; gap:8px; }
+  .btn { cursor:pointer; background:var(--surface); color:var(--ink); border:1px solid var(--border);
+    border-radius:10px; padding:7px 11px; font-size:13px; font-weight:600; }
+
+  /* headline insights */
+  .insights { display:grid; gap:10px; margin-top:8px; }
+  .insight { display:flex; gap:12px; align-items:flex-start; font-size:16.5px; }
+  .insight .n { flex:none; width:26px; height:26px; border-radius:8px; background:var(--s1);
+    color:#fff; font-weight:700; font-size:13px; display:grid; place-items:center; margin-top:1px; }
+
+  /* KPI tiles */
+  .kpis { grid-template-columns:repeat(4,1fr); }
+  @media (max-width:720px){ .kpis { grid-template-columns:repeat(2,1fr);} }
+  .kpi .v { font-size:34px; font-weight:750; letter-spacing:-0.02em; }
+  .kpi .k { font-size:13px; color:var(--muted); margin-top:2px; }
+
+  /* charts */
+  .charts { grid-template-columns:1fr 1fr; }
+  @media (max-width:820px){ .charts { grid-template-columns:1fr; } }
+  .chart h3 { font-size:15px; margin-bottom:2px; }
+  .chart .sub { font-size:12.5px; color:var(--muted); margin-bottom:14px; }
+  .bar-row { display:grid; grid-template-columns:130px 1fr 46px; align-items:center; gap:10px; margin:7px 0; }
+  .bar-row .lab { font-size:13px; color:var(--ink2); text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bar-track { background:color-mix(in srgb, var(--grid) 60%, transparent); border-radius:5px; height:16px; position:relative; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:5px; }
+  .bar-row .val { font-size:13px; font-weight:600; text-align:right; }
+  .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:12.5px; color:var(--ink2); margin-top:6px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .swatch { width:11px; height:11px; border-radius:3px; }
+  .stack { display:flex; height:22px; border-radius:6px; overflow:hidden; background:var(--grid); }
+  .stack > div { height:100%; }
+  .catrow { margin:12px 0; }
+  .catrow .top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:5px; }
+  .catrow .top .g { color:var(--a-partner); font-weight:600; }
+
+  /* quadrant */
+  .quad { grid-template-columns:1fr 1fr; }
+  @media (max-width:720px){ .quad { grid-template-columns:1fr; } }
+  .qcard .qh { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; }
+  .qcard .qh .c { font-size:30px; font-weight:750; }
+  .qcard .apps { font-size:12.5px; color:var(--ink2); }
+  .qcard.easy { border-left:4px solid var(--a-self); }
+  .qcard.gated { border-left:4px solid var(--a-paid); }
+  .qcard.hard { border-left:4px solid var(--s5); }
+  .qcard.out { border-left:4px solid var(--a-none); }
+
+  /* table */
+  .filters { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 14px; }
+  .filters input, .filters select { background:var(--surface); color:var(--ink);
+    border:1px solid var(--border); border-radius:9px; padding:8px 10px; font-size:13px; font-family:inherit; }
+  .filters input[type=search]{ min-width:200px; }
+  .tablewrap { overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th,td { text-align:left; padding:9px 11px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { position:sticky; top:0; background:var(--surface); cursor:pointer; white-space:nowrap; font-size:12px;
+    text-transform:uppercase; letter-spacing:.04em; color:var(--muted); z-index:2; }
+  tbody tr:hover { background:color-mix(in srgb, var(--s1) 6%, transparent); }
+  td.app { font-weight:650; }
+  .pill { display:inline-block; font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .pill.self-serve{ background:color-mix(in srgb,var(--a-self) 20%,var(--surface)); color:var(--a-self);}
+  .pill.trial{ background:color-mix(in srgb,var(--a-trial) 20%,var(--surface)); color:var(--a-trial);}
+  .pill.gated-paid{ background:color-mix(in srgb,var(--a-paid) 22%,var(--surface)); color:var(--a-paid);}
+  .pill.gated-partner{ background:color-mix(in srgb,var(--a-partner) 22%,var(--surface)); color:var(--a-partner);}
+  .pill.none{ background:color-mix(in srgb,var(--a-none) 20%,var(--surface)); color:var(--a-none);}
+  .flag { color:var(--a-paid); font-weight:700; cursor:help; }
+  .conf { font-variant-numeric:tabular-nums; }
+
+  /* pipeline */
+  .pipe { display:flex; flex-wrap:wrap; gap:10px; align-items:stretch; }
+  .pnode { flex:1 1 150px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .pnode .t { font-weight:700; font-size:14px; margin-bottom:4px; }
+  .pnode .d { font-size:12.5px; color:var(--ink2); }
+  .arrow { align-self:center; color:var(--muted); font-size:20px; }
+  .human { display:grid; gap:8px; margin-top:14px; }
+  .human li { font-size:14px; }
+
+  /* verification */
+  .acc { grid-template-columns:repeat(3,1fr); }
+  @media (max-width:720px){ .acc { grid-template-columns:1fr; } }
+  .acc .v { font-size:38px; font-weight:750; letter-spacing:-0.02em; }
+  .acc .up { color:var(--good); font-weight:700; }
+  .miss td { font-size:13px; }
+  .ok { color:var(--good); font-weight:700; }
+  .no { color:var(--a-none); font-weight:700; }
+
+  code { background:color-mix(in srgb,var(--grid) 55%,transparent); padding:2px 6px; border-radius:6px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; }
+  pre { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px;
+    overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; }
+  footer { padding:34px 0 60px; color:var(--muted); font-size:13px; }
+  .tt { position:fixed; pointer-events:none; background:var(--ink); color:var(--plane); font-size:12px;
+    padding:5px 8px; border-radius:7px; opacity:0; transition:opacity .1s; z-index:99; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn" id="themeBtn" title="Toggle theme">◑ Theme</button>
+</div>
+<div class="tt" id="tt"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span id="provBadge" class="badge"></span>
+    <h1>Can we build an agent toolkit for it? A 100-app research sweep, run by an agent.</h1>
+    <p class="lede">Composio turns apps into tools AI agents can call — but first each app has to be
+      researched: its auth, whether a developer can self-serve credentials, its API surface, and the
+      blocker (if any). I built an agent that did that research across <strong>100 apps</strong>,
+      verified a sample against the live docs, and here is what the data says.</p>
+  </div>
+</header>
+
+<!-- HEADLINE -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">The headline</div>
+    <div class="insights" id="insights"></div>
+    <div class="grid kpis card" id="kpis" style="margin-top:22px;"></div>
+    <div class="grid charts" style="margin-top:16px;">
+      <div class="card chart">
+        <h3>Auth patterns across 100 apps</h3>
+        <div class="sub">An app can support more than one method. % of all apps.</div>
+        <div id="chartAuth"></div>
+      </div>
+      <div class="card chart">
+        <h3>Access: can a developer self-serve?</h3>
+        <div class="sub">The single biggest signal for "buildable now vs. needs outreach."</div>
+        <div id="chartAccess"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATTERNS -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">The patterns</div>
+    <h2 style="font-size:22px;margin-bottom:6px;">Where the friction actually lives</h2>
+    <p class="muted" style="margin-top:0;font-size:13.5px;" id="patternBasis"></p>
+    <div class="grid charts">
+      <div class="card chart">
+        <h3>Self-serve vs. gated, by category</h3>
+        <div class="sub">Sorted by how gated the category is. Green = self-serve/trial, amber = gated.</div>
+        <div id="chartCat"></div>
+      </div>
+      <div class="card chart">
+        <h3>The most common blockers</h3>
+        <div class="sub">Normalized from the agent's free-text blocker field.</div>
+        <div id="chartBlockers"></div>
+        <h3 style="margin-top:22px;">Existing MCP coverage</h3>
+        <div class="sub">Where an MCP server already exists.</div>
+        <div id="chartMcp"></div>
+      </div>
+    </div>
+    <div style="margin-top:24px;" class="eyebrow">Easy wins vs. outreach</div>
+    <div class="grid quad" id="quad"></div>
+  </div>
+</section>
+
+<!-- MATRIX -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">The matrix</div>
+    <h2 style="font-size:22px;margin-bottom:6px;">All 100 apps</h2>
+    <p class="muted" style="margin-top:0;font-size:14px;">Filter and sort. ⚑ marks low-confidence rows the agent flagged for human review.</p>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search app…" />
+      <select id="fCat"><option value="">All categories</option></select>
+      <select id="fAuth"><option value="">All auth</option></select>
+      <select id="fAccess"><option value="">All access</option></select>
+      <select id="fBuild"><option value="">All buildability</option></select>
+      <span class="muted" id="count" style="font-size:13px;"></span>
+    </div>
+    <div class="tablewrap">
+      <table id="tbl">
+        <thead><tr>
+          <th data-k="id">#</th><th data-k="app">App</th><th data-k="category">Category</th>
+          <th data-k="auth">Auth</th><th data-k="access">Access</th>
+          <th data-k="buildability">Build</th><th data-k="existing_mcp">MCP</th>
+          <th data-k="main_blocker">Blocker</th><th data-k="confidence">Conf</th><th>Evidence</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- AGENT -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">The agent</div>
+    <h2 style="font-size:22px;margin-bottom:16px;">What it does — and where a human was needed</h2>
+    <div class="pipe">
+      <div class="pnode"><div class="t">1 · apps.csv</div><div class="d">100 apps + hint URLs, 10 categories.</div></div>
+      <div class="arrow">→</div>
+      <div class="pnode"><div class="t">2 · Research node</div><div class="d">hy3 (OpenRouter) + web-search plugin, Structured Outputs. One schema-valid record per app. Async fan-out, cached & resumable.</div></div>
+      <div class="arrow">→</div>
+      <div class="pnode"><div class="t">3 · Verify node</div><div class="d">Score a 22-app human-checked sample; compare <strong>web-searched vs knowledge-only</strong> accuracy. Provider-swappable (OpenAI/OpenRouter).</div></div>
+      <div class="arrow">→</div>
+      <div class="pnode"><div class="t">4 · Analyze + build</div><div class="d">Cluster into patterns, render this page.</div></div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <div class="eyebrow">Where the agent needed a human</div>
+      <ul class="human">
+        <li>Obscure / thin-docs apps (fanbasis, iPayX, Paygent, higgsfield, Waterfall.io) — the agent hedged; a human made the final call and these are the low-confidence ⚑ rows.</li>
+        <li>"No API but there is a CLI" cases (Sherlock, Mermaid CLI) — technically buildable by wrapping a binary, which the model tends to misclassify as either "easy" or "blocked."</li>
+        <li>"Self-serve to sign up but gated to actually ship" (Google Ads dev token, Pinterest, Amazon SP-API) — the nuance between account access and production access needed a human eye.</li>
+        <li><strong>Over-gating.</strong> hy3 sometimes marked clearly self-serve apps (Slack, Zendesk, Intercom, Stripe) as gated because their marketplace/prod flows mention "review" — the verification sample caught this, and it is why web accuracy lands at 80%, not higher.</li>
+        <li>Setting the ground truth for the accuracy check — that is human by design.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFICATION -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">The verification</div>
+    <h2 style="font-size:22px;margin-bottom:6px;">How I know the findings are trustworthy</h2>
+    <p class="muted" style="margin-top:0;font-size:14px;" id="accProv"></p>
+    <div class="grid acc">
+      <div class="card"><div class="k muted" id="accFirstK">Knowledge-only (model memory)</div><div class="v" id="accFirst"></div><div class="muted" id="accFirstSub"></div></div>
+      <div class="card"><div class="k muted" id="accPostK">With live web search</div><div class="v up" id="accPost"></div><div class="muted" id="accPostSub"></div></div>
+      <div class="card"><div class="k muted" id="accLiftK">Web-search lift</div><div class="v up" id="accLift"></div><div class="muted" id="accLiftSub"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <div class="eyebrow">Honest hits & misses on the 22-app human-audited sample</div>
+      <div class="tablewrap" style="border:none;">
+        <table><thead><tr><th>App</th><th>Source</th><th>Fields correct</th><th>Misses vs verified truth</th></tr></thead>
+        <tbody id="missBody"></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="sec">
+  <div class="wrap">
+    <div class="eyebrow">The proof</div>
+    <h2 style="font-size:22px;margin-bottom:14px;">Run it yourself</h2>
+    <p class="muted" style="margin-top:0;">Source + README: <a id="repoLink" href="__REPO__">__REPO__</a></p>
+    <pre>git clone __REPO__ &amp;&amp; cd research-agent
+pip install -r requirements.txt
+cp .env.example .env            # add OPENAI_API_KEY *or* OPENROUTER_API_KEY (auto-detected)
+
+python run.py                   # research all 100 apps    -> results.json
+python verify.py --split        # web vs knowledge accuracy -> accuracy_report.json
+python analyze.py               # cluster patterns          -> patterns.json
+python build.py                 # render this page          -> web/index.html</pre>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>Honesty note.</strong> A gated or no-API app is a correct finding, not a failure. Low-confidence
+    rows are flagged, not hidden. <span id="footProv"></span>
+    Built for the Composio AI Product Ops take-home.
+  </div>
+</footer>
+
+<script>
+const DATA = __DATA__;
+// apply persisted theme before rendering so charts read the right colors
+(function(){const t=localStorage.getItem('theme'); if(t)document.documentElement.setAttribute('data-theme',t);})();
+(function(){
+  const $ = s => document.querySelector(s);
+  const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
+  const SERIES=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
+  const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const tt=$('#tt');
+  function hover(node,text){
+    node.addEventListener('mousemove',e=>{tt.textContent=text;tt.style.opacity=1;
+      tt.style.left=(e.clientX+12)+'px';tt.style.top=(e.clientY+12)+'px';});
+    node.addEventListener('mouseleave',()=>tt.style.opacity=0);
+  }
+
+  // ---- provenance badge ----
+  const P0 = DATA.provenance, seed = P0.seed;
+  const pb=$('#provBadge');
+  pb.className='badge '+(seed?'seed':'live');
+  pb.innerHTML='<span class="dot"></span>'+(seed
+    ? 'Preview data — knowledge-seeded baseline. Run the agent with your API key to replace with live, web-searched results.'
+    : 'Live data via '+(P0.model||'the agent')+' — '+P0.web_count+'/100 apps web-verified, '+
+      P0.knowledge_count+' knowledge-only (flagged ⚑).');
+  $('#footProv').textContent = seed
+    ? 'This deploy shows the knowledge-seeded baseline; the live agent run replaces it.'
+    : P0.web_count+' apps were researched with live web search; '+P0.knowledge_count+
+      ' were answered from model memory after the free web-search budget ran out, and are flagged.';
+
+  // ---- headline insights ----
+  const ins=$('#insights');
+  DATA.patterns.headlines.forEach((h,i)=>{
+    const row=el('div','insight'); row.appendChild(el('div','n',i+1));
+    row.appendChild(el('div',null,h.replaceAll('“','"').replaceAll('”','"'))); ins.appendChild(row);
+  });
+
+  // ---- KPIs ----
+  const P=DATA.patterns, total=P.total_apps;
+  const selfPct=Math.round(100*P.self_serve_n/total), gatedPct=100-selfPct;
+  const mcpAny=(P.mcp_dist.filter(m=>m.existing_mcp==='official'||m.existing_mcp==='community')
+                 .reduce((a,b)=>a+b.count,0));
+  const kpis=[[(P.all_apps||total),'apps researched'],[selfPct+'%','self-serve / trial'],
+              [gatedPct+'%','gated or no API'],[P.quadrant_counts.easy_wins,'easy wins']];
+  const excl=P.excluded_knowledge_only||0;
+  $('#patternBasis').textContent = excl
+    ? `Computed on the ${total} web-verified apps (the reliable set). The ${excl} knowledge-only apps are in the table below, flagged, but excluded here — the model mislabels gating without live docs (see verification).`
+    : `Across all ${total} apps.`;
+  kpis.forEach(([v,k])=>{const c=el('div','kpi'); c.appendChild(el('div','v tabnum',v));
+    c.appendChild(el('div','k',k)); $('#kpis').appendChild(c);});
+
+  // ---- horizontal bar chart ----
+  function hbar(mount, items, {label, value, colorVar, pct}){
+    const max=Math.max(...items.map(value),1);
+    items.forEach((it,i)=>{
+      const row=el('div','bar-row');
+      row.appendChild(el('div','lab',label(it)));
+      const track=el('div','bar-track');
+      const fill=el('div','bar-fill');
+      fill.style.width=(100*value(it)/max)+'%';
+      fill.style.background=cssv(typeof colorVar==='function'?colorVar(it,i):colorVar);
+      track.appendChild(fill); row.appendChild(track);
+      row.appendChild(el('div','val tabnum', pct?value(it)+'%':value(it)));
+      hover(row, label(it)+': '+value(it)+(pct?'%':''));
+      mount.appendChild(row);
+    });
+  }
+
+  hbar($('#chartAuth'), P.auth_mix, {
+    label:it=>it.auth, value:it=>it.pct, pct:true,
+    colorVar:(it,i)=>SERIES[i%8]});
+
+  const accessColor={'self-serve':'--a-self','trial':'--a-trial','gated-paid':'--a-paid',
+                     'gated-partner':'--a-partner','none':'--a-none'};
+  const accessLabel={'self-serve':'Self-serve','trial':'Free trial','gated-paid':'Gated · paid',
+                     'gated-partner':'Gated · partner','none':'No public API'};
+  const accOrder=['self-serve','trial','gated-paid','gated-partner','none'];
+  const accItems=accOrder.map(a=>P.access_dist.find(x=>x.access===a)).filter(Boolean);
+  hbar($('#chartAccess'), accItems, {
+    label:it=>accessLabel[it.access], value:it=>it.count,
+    colorVar:it=>accessColor[it.access]});
+  const alg=el('div','legend');
+  accItems.forEach(it=>{const s=el('span',null,'<span class="swatch" style="background:'+cssv(accessColor[it.access])+'"></span>'+accessLabel[it.access]); alg.appendChild(s);});
+  $('#chartAccess').appendChild(alg);
+
+  // ---- category self-serve vs gated ----
+  const cm=$('#chartCat');
+  P.category_access.forEach(c=>{
+    const row=el('div','catrow');
+    const top=el('div','top');
+    top.innerHTML='<span>'+c.category+'</span><span class="g">'+c.gated_pct+'% gated</span>';
+    row.appendChild(top);
+    const stack=el('div','stack');
+    const ss=el('div'); ss.style.width=(100*c.self_serve/c.total)+'%'; ss.style.background=cssv('--a-self');
+    const g=el('div'); g.style.width=(100*c.gated/c.total)+'%'; g.style.background=cssv('--a-paid');
+    stack.appendChild(ss); stack.appendChild(g);
+    hover(ss,c.category+': '+c.self_serve+' self-serve'); hover(g,c.category+': '+c.gated+' gated');
+    row.appendChild(stack); cm.appendChild(row);
+  });
+
+  hbar($('#chartBlockers'), P.blocker_freq, {
+    label:it=>it.blocker, value:it=>it.count, colorVar:'--a-partner'});
+
+  const mcpLabel={official:'Official MCP',community:'Community MCP',none:'None',unknown:'Unknown'};
+  const mcpColor={official:'--s2',community:'--s1',none:'--axis',unknown:'--muted'};
+  hbar($('#chartMcp'), P.mcp_dist.filter(m=>mcpLabel[m.existing_mcp]), {
+    label:it=>mcpLabel[it.existing_mcp], value:it=>it.count, colorVar:it=>mcpColor[it.existing_mcp]});
+
+  // ---- quadrant ----
+  const Q=P.quadrant, QC=P.quadrant_counts;
+  const quadDef=[['easy','Easy wins','easy_wins','Self-serve + buildable — ship these first.'],
+    ['gated','Quick but gated','quick_but_gated','Buildable, but credentials need a plan/partner.'],
+    ['hard','Hard but open','hard_self_serve','Self-serve, but the API is thin or awkward.'],
+    ['out','Needs outreach / blocked','outreach','Gated + hard, or no public API at all.']];
+  quadDef.forEach(([cls,title,key,desc])=>{
+    const c=el('div','card qcard '+cls);
+    c.innerHTML='<div class="qh"><h3>'+title+'</h3><div class="c tabnum">'+QC[key]+'</div></div>'+
+      '<div class="muted" style="font-size:13px;margin-bottom:8px;">'+desc+'</div>'+
+      '<div class="apps">'+ (Q[key].slice(0,10).join(' · ')) + (Q[key].length>10?' …':'') +'</div>';
+    $('#quad').appendChild(c);
+  });
+
+  // ---- table ----
+  const rows=DATA.results.slice();
+  const catSel=$('#fCat'), authSel=$('#fAuth'), accSel=$('#fAccess'), buiSel=$('#fBuild');
+  [...new Set(rows.map(r=>r.category))].sort().forEach(c=>catSel.appendChild(el('option',null,c))&&(catSel.lastChild.value=c));
+  [...new Set(rows.flatMap(r=>r.auth||[]))].sort().forEach(a=>{const o=el('option',null,a);o.value=a;authSel.appendChild(o);});
+  accOrder.forEach(a=>{const o=el('option',null,accessLabel[a]);o.value=a;accSel.appendChild(o);});
+  ['easy','moderate','hard','blocked'].forEach(b=>{const o=el('option',null,b);o.value=b;buiSel.appendChild(o);});
+  let sortK='id', sortDir=1;
+  function render(){
+    const q=$('#q').value.toLowerCase();
+    let list=rows.filter(r=>
+      (!q||r.app.toLowerCase().includes(q)) &&
+      (!catSel.value||r.category===catSel.value) &&
+      (!authSel.value||(r.auth||[]).includes(authSel.value)) &&
+      (!accSel.value||r.access===accSel.value) &&
+      (!buiSel.value||r.buildability===buiSel.value));
+    list.sort((a,b)=>{let x=a[sortK],y=b[sortK];
+      if(Array.isArray(x))x=x.join();if(Array.isArray(y))y=y.join();
+      return (x>y?1:x<y?-1:0)*sortDir;});
+    const tb=$('#tbody'); tb.innerHTML='';
+    list.forEach(r=>{
+      const tr=el('tr');
+      const ev=r.evidence_url?'<a href="'+r.evidence_url+'" target="_blank" rel="noopener">docs ↗</a>':'—';
+      tr.innerHTML=
+        '<td class="tabnum muted">'+r.id+'</td>'+
+        '<td class="app">'+(r.needs_review?'<span class="flag" title="Low confidence / knowledge-only — flagged for review">⚑ </span>':'')+r.app+
+          (r._web===false?' <span class="pill gated-paid" title="Answered from model memory (no live web search)">memory</span>':'')+
+          '<div class="muted" style="font-weight:400;font-size:12px;">'+(r.one_liner||'')+'</div></td>'+
+        '<td class="muted">'+r.category+'</td>'+
+        '<td>'+[...new Set(r.auth||[])].join(', ')+'</td>'+
+        '<td><span class="pill '+r.access+'">'+(accessLabel[r.access]||r.access)+'</span></td>'+
+        '<td>'+r.buildability+'</td>'+
+        '<td class="muted">'+(r.existing_mcp==='none'?'—':r.existing_mcp)+'</td>'+
+        '<td class="muted">'+(r.main_blocker||'—')+'</td>'+
+        '<td class="conf">'+(r.confidence!=null?r.confidence.toFixed(2):'—')+'</td>'+
+        '<td>'+ev+'</td>';
+      tb.appendChild(tr);
+    });
+    $('#count').textContent=list.length+' of 100';
+  }
+  document.querySelectorAll('#tbl th[data-k]').forEach(th=>th.addEventListener('click',()=>{
+    const k=th.dataset.k; if(sortK===k)sortDir*=-1; else{sortK=k;sortDir=1;} render();}));
+  ['#q','#fCat','#fAuth','#fAccess','#fBuild'].forEach(s=>$(s).addEventListener('input',render));
+  render();
+
+  // ---- verification (web-searched vs knowledge-only accuracy) ----
+  const A=DATA.accuracy;
+  const pc=x=>Math.round(x*1000)/10+'%';
+  if(A.mode==='web_vs_knowledge'){
+    $('#accProv').innerHTML='Scored against a '+A.sample_size+'-app sample hand-checked against '+
+      'live docs. The free web-search budget covered <strong>'+A.web_count+'/100</strong> apps; the '+
+      'remaining <strong>'+A.knowledge_count+'</strong> were answered knowledge-only (flagged ⚑ in the table). '+
+      'The gap below is the whole argument for grounding the agent in live docs.';
+    $('#accFirst').textContent=pc(A.knowledge_accuracy);
+    $('#accFirstSub').textContent=A.knowledge_hits+' / '+A.knowledge_total+' fields · '+A.knowledge_apps+' apps';
+    $('#accPost').textContent=pc(A.web_accuracy);
+    $('#accPostSub').textContent=A.web_hits+' / '+A.web_total+' fields · '+A.web_apps+' apps';
+    $('#accLift').textContent=(A.lift>=0?'+':'')+pc(A.lift);
+    $('#accLiftSub').textContent=A.web_count+'/100 web-verified · '+A.knowledge_count+' knowledge-only';
+    const mb=$('#missBody');
+    A.per_app.slice().sort((a,b)=>(a.web===b.web?0:a.web?-1:1)).forEach(p=>{
+      const miss=p.misses.map(m=>m.field+': '+JSON.stringify(m.predicted)+' → '+JSON.stringify(m.truth)).join('; ');
+      const allok=p.misses.length===0;
+      const tr=el('tr','miss');
+      tr.innerHTML='<td>'+p.app+'</td>'+
+        '<td><span class="pill '+(p.web?'self-serve':'gated-paid')+'">'+(p.web?'web':'memory')+'</span></td>'+
+        '<td class="'+(allok?'ok':'no')+'">'+p.correct+' / '+p.of+(allok?' ✓':'')+'</td>'+
+        '<td class="muted">'+(miss||'—')+'</td>';
+      mb.appendChild(tr);
+    });
+  } else {
+    // fallback: first-pass -> post-loop layout (OpenAI verification-loop mode / seed preview)
+    $('#accProv').textContent = (A._preview
+      ? 'Shown on the audited '+A.sample_size+'-app sample using the seeded baseline.'
+      : 'Measured on a '+A.sample_size+'-app sample, hand-checked against live docs.');
+    $('#accFirstK').textContent='First-pass accuracy'; $('#accPostK').textContent='After the verification loop';
+    $('#accLiftK').textContent='Lift from the loop';
+    $('#accFirst').textContent=pc(A.first_pass_accuracy);
+    $('#accFirstSub').textContent=A.first_pass_detail.hits+' / '+A.first_pass_detail.total+' fields';
+    $('#accPost').textContent=pc(A.post_loop_accuracy);
+    $('#accPostSub').textContent=A.post_loop_detail.hits+' / '+A.post_loop_detail.total+' fields';
+    $('#accLift').textContent=(A.lift>=0?'+':'')+pc(A.lift);
+    $('#accLiftSub').textContent=A.corrections_made_by_loop+' corrections by the loop';
+    const mb=$('#missBody');
+    A.first_pass_detail.per_app.forEach(p=>{
+      const caught=p.misses.map(m=>m.field+': '+JSON.stringify(m.predicted)+' → '+JSON.stringify(m.truth)).join('; ');
+      const allok=p.misses.length===0;
+      const tr=el('tr','miss');
+      tr.innerHTML='<td>'+p.app+'</td><td>—</td>'+
+        '<td class="'+(allok?'ok':'no')+'">'+p.correct+' / '+p.of+(allok?' ✓':'')+'</td>'+
+        '<td class="muted">'+(caught||'—')+'</td>';
+      mb.appendChild(tr);
+    });
+  }
+
+  // ---- theme toggle ----
+  $('#themeBtn').addEventListener('click',()=>{
+    const cur=document.documentElement.getAttribute('data-theme');
+    const dark=cur? cur==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const next=dark?'light':'dark';
+    localStorage.setItem('theme',next);
+    location.reload();   // re-init so SVG/bar colors are recomputed for the new theme
+  });
+})();
+</script>
+</body>
+</html>
