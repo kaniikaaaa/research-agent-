@@ -1,8 +1,8 @@
 {
   "mode": "web_vs_knowledge",
   "sample_size": 22,
-  "web_count": 67,
-  "knowledge_count": 33,
+  "web_count": 65,
+  "knowledge_count": 35,
   "knowledge_accuracy": 0.533,
   "web_accuracy": 0.804,
   "lift": 0.271,
